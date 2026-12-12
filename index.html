@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Senpai: use AI without getting in trouble</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- TOP MENU (links jump to each part of the page) -->
+  <header>
+    <nav>
+      <a class="tab" href="#rules">Rules</a>
+      <a class="tab" href="#checklist">Checklist</a>
+      <a class="tab" href="#prompts">Prompts</a>
+      <a class="tab" href="#faq">FAQ & Ask</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section>
+      <h1>Use AI to learn, <span class="highlight">not to skip the learning.</span></h1>
+      <p>Hey! Think of this as notes from a senior who has been there. Check what is okay, check your work, then submit without that nervous feeling.</p>
+      <a class="btn blue" href="#rules">See the rules</a>
+      <a class="btn" href="#checklist">Open the checklist</a>
+      <p class="box">Quick test: could you explain your work to your lecturer without the AI open? If not, you are not ready to submit yet.</p>
+    </section>
+
+    <!-- RULES -->
+    <section id="rules">
+      <h2>Allowed or not?</h2>
+      <button class="btn" onclick="showRules('all')">All</button>
+      <button class="btn" onclick="showRules('writing')">Writing</button>
+      <button class="btn" onclick="showRules('coding')">Coding</button>
+      <button class="btn" onclick="showRules('studying')">Studying</button>
+
+      <div class="grid">
+        <div class="card rule green writing"><b>✓ Allowed</b>Get ideas or fix grammar in your own writing.</div>
+        <div class="card rule red writing"><b>✕ Not allowed</b>Copy and paste a whole essay.</div>
+        <div class="card rule green coding"><b>✓ Allowed</b>Ask AI to help find an error in your code.</div>
+        <div class="card rule red coding"><b>✕ Not allowed</b>Submit code you cannot explain.</div>
+        <div class="card rule green studying"><b>✓ Allowed</b>Ask AI for a practice quiz.</div>
+        <div class="card rule red studying"><b>✕ Not allowed</b>Use AI in a test that says no AI.</div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist">
+      <h2>Before you hit submit</h2>
+      <progress id="bar" max="5" value="0"></progress>
+      <p id="result">0 of 5 done</p>
+      <label class="check"><input type="checkbox" class="tick" onclick="countChecks()"> <span>I followed my lecturer's AI rules.</span></label>
+      <label class="check"><input type="checkbox" class="tick" onclick="countChecks()"> <span>The work and ideas are mine.</span></label>
+      <label class="check"><input type="checkbox" class="tick" onclick="countChecks()"> <span>I checked all facts, links and citations.</span></label>
+      <label class="check"><input type="checkbox" class="tick" onclick="countChecks()"> <span>I can explain my work.</span></label>
+      <label class="check"><input type="checkbox" class="tick" onclick="countChecks()"> <span>I wrote that I used AI, if needed.</span></label>
+
+      <h3>How to check facts from AI</h3>
+      <ol>
+        <li>Find every fact, name and link from the AI.</li>
+        <li>Search for the source on Google Scholar.</li>
+        <li>Open the link. Check the author, title and year.</li>
+        <li>Find the fact inside the source.</li>
+        <li>If you cannot find it, delete it.</li>
+      </ol>
+    </section>
+
+    <!-- PROMPTS -->
+    <section id="prompts">
+      <h2>Bad prompt vs. good prompt</h2>
+      <div class="grid">
+        <div class="rule red"><b>✕ Bad</b>"Write my essay."</div>
+        <div class="rule green"><b>✓ Good</b>"What is missing in my essay outline?"</div>
+        <div class="rule red"><b>✕ Bad</b>"Do my Python homework."</div>
+        <div class="rule green"><b>✓ Good</b>"Give me a hint why my code does not work."</div>
+        <div class="rule red"><b>✕ Bad</b>"Summarize chapter 4."</div>
+        <div class="rule green"><b>✓ Good</b>"I will explain chapter 4. Tell me what is wrong."</div>
+      </div>
+    </section>
+
+    <!-- FAQ AND QUESTION FORM -->
+    <section id="faq">
+      <h2>Questions are welcome</h2>
+      <details>
+        <summary>How do I cite ChatGPT or Gemini?</summary>
+        <p>Change the words in [brackets].</p>
+        <pre id="t1">OpenAI. ([Year, Month Day]). [Chat title] [Generative AI chat]. ChatGPT. [Link]</pre>
+        <button class="btn" onclick="copyText('t1')">Copy ChatGPT (APA)</button>
+        <pre id="t2">Google. ([Year, Month Day]). [Chat title] [Generative AI chat]. Gemini. [Link]</pre>
+        <button class="btn" onclick="copyText('t2')">Copy Gemini (APA)</button>
+        <pre id="t3">"[Your prompt]" prompt. ChatGPT, [model version], OpenAI, [Day Month Year], [link].</pre>
+        <button class="btn" onclick="copyText('t3')">Copy ChatGPT (MLA)</button>
+        <pre id="t4">"[Your prompt]" prompt. Gemini, [model version], Google, [Day Month Year], [link].</pre>
+        <button class="btn" onclick="copyText('t4')">Copy Gemini (MLA)</button>
+      </details>
+      <details>
+        <summary>Can I use AI to fix my grammar?</summary>
+        <p>Usually yes. But ask your lecturer if grammar is part of the grade.</p>
+      </details>
+
+      <h2>Ask a question</h2>
+      <!-- Change YOUR_ID to the id from formspree.io -->
+      <form action="https://formspree.io/f/YOUR_ID" method="POST">
+        <label>Your email<input type="email" name="email" required></label>
+        <label>Your question<textarea name="question" rows="4" required></textarea></label>
+        <button type="submit" class="btn blue">Send question</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>A student guide, not an official policy. When in doubt, ask your lecturer.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
